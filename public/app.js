@@ -93,7 +93,7 @@ function updateChrome() {
   document.documentElement.lang = language === 'sw' ? 'sw' : 'en';
   document.querySelector('#language-toggle-label').textContent = language === 'en' ? 'Kiswahili' : 'English';
   document.querySelector('#language-toggle').setAttribute('aria-label', language === 'en' ? 'Switch language to Kiswahili' : 'Badilisha lugha kwenda Kiingereza');
-  document.querySelectorAll('a.brand').forEach(link => { link.href = routeHref('/'); link.setAttribute('aria-label',t('[Business Name] home','[Business Name] ukurasa wa mwanzo')); });
+  document.querySelectorAll('a.brand').forEach(link => { link.href = routeHref('/'); link.setAttribute('aria-label',t('Practical AI education in Swahili. home','Practical AI education in Swahili. ukurasa wa mwanzo')); });
   document.querySelector('#brand-tagline').textContent = t('AI, made practical','AI kwa vitendo');
   document.querySelector('#footer-tagline').textContent = t('AI, made practical','AI kwa vitendo');
   document.querySelector('#skip-link').textContent = t('Skip to content','Ruka hadi kwenye maudhui');
@@ -186,7 +186,7 @@ function render() {
   else if(currentPath === '/contact') main.innerHTML = renderContact();
   else if(currentPath === '/newsletter') main.innerHTML = renderNewsletter();
   else main.innerHTML = renderNotFound();
-  document.title = `${routes[currentPath]?.[language] || t('Page not found','Ukurasa haupatikani')} | [Business Name]`;
+  document.title = `${routes[currentPath]?.[language] || t('Page not found','Ukurasa haupatikani')} | Practical AI education in Swahili.`;
   updateChrome();
   initMenu();
   initContactForm();
