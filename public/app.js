@@ -94,8 +94,6 @@ function updateChrome() {
   document.querySelector('#language-toggle-label').textContent = language === 'en' ? 'Kiswahili' : 'English';
   document.querySelector('#language-toggle').setAttribute('aria-label', language === 'en' ? 'Switch language to Kiswahili' : 'Badilisha lugha kwenda Kiingereza');
   document.querySelectorAll('a.brand').forEach(link => { link.href = routeHref('/'); link.setAttribute('aria-label',t('r1dak labs home','r1dak labs ukurasa wa mwanzo')); });
-  document.querySelector('#brand-tagline').textContent = t('AI, made practical','AI kwa vitendo');
-  document.querySelector('#footer-tagline').textContent = t('AI, made practical','AI kwa vitendo');
   document.querySelector('#skip-link').textContent = t('Skip to content','Ruka hadi kwenye maudhui');
   document.querySelector('#menu-toggle-label').textContent = t('Menu','Menyu');
   document.querySelector('.menu-toggle').setAttribute('aria-label',t('Open menu','Fungua menyu'));
