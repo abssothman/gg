@@ -4,32 +4,27 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#193e32">
-  <meta name="description" content="Practical AI education in Swahili, with learning pathways for individuals and organizations and AI consultancy.">
+  <meta name="description" content="Practical AI education and guidance for Swahili-speaking individuals and organizations.">
   <title>Practical AI education in Swahili</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='20' fill='%23193e32'/%3E%3Cpath d='M18 42 32 15l14 27M23 33h18' fill='none' stroke='%23d6f06d' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="/styles.css">
   <script src="/app.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content <span>Ruka kwenye maudhui</span></a>
+  <a class="skip-link" href="#main" id="skip-link">Skip to content</a>
   <header class="site-header">
     <div class="header-inner">
       <a class="brand" href="/" aria-label="[Business Name] home">
         <span class="brand-mark" aria-hidden="true">A</span>
-        <span class="brand-name">[Business Name]<small>AI, made practical <span>AI kwa vitendo</span></small></span>
+        <span class="brand-name">[Business Name]<small id="brand-tagline">AI, made practical</small></span>
       </a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
-        <span class="menu-toggle-text">Menu</span><span class="menu-toggle-sw">Menyu</span>
-      </button>
-      <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
-        <a href="/about"><span>About</span><small>Kuhusu Sisi</small></a>
-        <a href="/learn-ai"><span>Learn AI</span><small>Jifunze AI</small></a>
-        <a href="/students"><span>Students</span><small>Wanafunzi</small></a>
-        <a href="/organizations"><span>Organizations</span><small>Mashirika</small></a>
-        <a href="/consultancy"><span>Consultancy</span><small>Ushauri</small></a>
-        <a href="/glossary"><span>Glossary</span><small>Kamusi</small></a>
-        <a href="/contact"><span>Contact</span><small>Wasiliana</small></a>
-      </nav>
+      <div class="header-actions">
+        <button class="language-toggle" id="language-toggle" type="button" aria-label="Switch language to Kiswahili"><span class="language-mark" aria-hidden="true">EN</span><span id="language-toggle-label">Kiswahili</span></button>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+          <span class="menu-toggle-text" id="menu-toggle-label">Menu</span>
+        </button>
+      </div>
+      <nav class="primary-nav" id="primary-nav" aria-label="Main navigation"></nav>
     </div>
   </header>
   <main id="main" tabindex="-1"></main>
@@ -38,24 +33,21 @@
       <div class="footer-brand">
         <a class="brand brand-light" href="/">
           <span class="brand-mark" aria-hidden="true">A</span>
-          <span class="brand-name">[Business Name]<small>AI, made practical <span>AI kwa vitendo</span></small></span>
+          <span class="brand-name">[Business Name]<small id="footer-tagline">AI, made practical</small></span>
         </a>
-        <p>Practical AI education in Swahili.<span>Elimu ya AI kwa vitendo, kwa Kiswahili.</span></p>
+        <p id="footer-description">Practical AI education in Swahili.</p>
       </div>
       <div class="footer-links">
-        <h2>Explore <span>Gundua</span></h2>
-        <a href="/learn-ai">Learn AI <small>Jifunze AI</small></a>
-        <a href="/students">For Students <small>Kwa Wanafunzi</small></a>
-        <a href="/organizations">For Organizations <small>Kwa Mashirika</small></a>
-        <a href="/consultancy">Consultancy <small>Ushauri wa AI</small></a>
+        <h2 id="footer-explore-heading">Explore by audience</h2>
+        <div id="footer-audience-links"></div>
       </div>
       <div class="footer-links">
-        <h2>Get in touch <span>Wasiliana nasi</span></h2>
-        <a href="/contact">Contact <small>Wasiliana nasi</small></a>
+        <h2 id="footer-contact-heading">Get in touch</h2>
+        <a href="/contact" id="footer-contact-link">Contact</a>
         <p class="contact-placeholder">[email address]<br>[WhatsApp number]</p>
       </div>
     </div>
-    <div class="footer-bottom"><span>© <span id="year"></span> [Business Name]</span><span>Learn clearly. Apply thoughtfully.<small>Jifunze kwa uwazi. Tumia kwa uangalifu.</small></span></div>
+    <div class="footer-bottom"><span>© <span id="year"></span> [Business Name]</span><span id="footer-motto">Learn clearly. Apply thoughtfully.</span></div>
   </footer>
 </body>
 </html>
