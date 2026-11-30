@@ -101,8 +101,8 @@ function updateChrome() {
   document.querySelector('.menu-toggle').setAttribute('aria-label',t('Open menu','Fungua menyu'));
   document.querySelector('#primary-nav').setAttribute('aria-label',t('Main navigation','Urambazaji mkuu'));
   const menuOrder = ['/', '/newsletter', '/about', '/contact'];
-  const topLinks = menuOrder.map((path, index) => `<a class="nav-link" href="${routeHref(path)}"><span>${routes[path][language]}</span><span class="nav-index">0${index + 1}</span></a>`).join('');
-  const audienceLinks = ['/organizations', '/individuals'].map((path, index) => `<a class="nav-sublink" href="${routeHref(path)}"><span>${routes[path][language]}</span><span class="nav-index">0${index + 1}</span></a>`).join('');
+  const topLinks = menuOrder.map(path => `<a class="nav-link" href="${routeHref(path)}"><span>${routes[path][language]}</span></a>`).join('');
+  const audienceLinks = ['/organizations', '/individuals'].map(path => `<a class="nav-sublink" href="${routeHref(path)}"><span>${routes[path][language]}</span></a>`).join('');
   document.querySelector('#primary-nav').innerHTML = `<div class="nav-links">${topLinks}<div class="nav-audience"><a class="nav-link" href="${routeHref('/audiences')}"><span>${routes['/audiences'][language]}</span><span class="nav-chevron" aria-hidden="true">↘</span></a><div class="nav-submenu" aria-label="${routes['/audiences'][language]}">${audienceLinks}</div></div></div>`;
   document.querySelector('#footer-description').textContent = t('Practical AI education in Swahili.','Elimu ya AI kwa vitendo, kwa Kiswahili.');
   document.querySelector('#footer-explore-heading').textContent = t('Explore by audience','Gundua kulingana na hadhira');
