@@ -15,7 +15,6 @@ const routes = {
   '/newsletter': { en: 'Newsletter', sw: 'Jarida' },
   '/contact': { en: 'Contact', sw: 'Wasiliana Nasi' }
 };
-const navItems = ['/', '/about', '/audiences', '/newsletter', '/contact'];
 const SITE_BASE = document.querySelector('meta[name="site-base"]')?.content.replace(/\/$/, '') || '';
 const routeHref = path => `${SITE_BASE}${path === '/' ? '/' : path}`;
 const incomingUrl = new URL(window.location.href);
@@ -29,6 +28,7 @@ if (restoredPath) {
   history.replaceState(null, '', `${routeHref(currentPath)}${preservedQuery}${preservedHash}`);
 }
 let language = localStorage.getItem('site-language') === 'sw' ? 'sw' : 'en';
+let menuController;
 const main = document.querySelector('#main');
 const t = (en, sw) => language === 'en' ? en : sw;
 const esc = value => String(value).replace(/[&<>"']/g, character => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[character]));
@@ -93,14 +93,17 @@ function updateChrome() {
   document.documentElement.lang = language === 'sw' ? 'sw' : 'en';
   document.querySelector('#language-toggle-label').textContent = language === 'en' ? 'Kiswahili' : 'English';
   document.querySelector('#language-toggle').setAttribute('aria-label', language === 'en' ? 'Switch language to Kiswahili' : 'Badilisha lugha kwenda Kiingereza');
-  document.querySelectorAll('a.brand').forEach(link => { link.href = routeHref('/'); link.setAttribute('aria-label',t('Practical AI education in Swahili. home','Practical AI education in Swahili. ukurasa wa mwanzo')); });
+  document.querySelectorAll('a.brand').forEach(link => { link.href = routeHref('/'); link.setAttribute('aria-label',t('r1dak labs home','r1dak labs ukurasa wa mwanzo')); });
   document.querySelector('#brand-tagline').textContent = t('AI, made practical','AI kwa vitendo');
   document.querySelector('#footer-tagline').textContent = t('AI, made practical','AI kwa vitendo');
   document.querySelector('#skip-link').textContent = t('Skip to content','Ruka hadi kwenye maudhui');
   document.querySelector('#menu-toggle-label').textContent = t('Menu','Menyu');
   document.querySelector('.menu-toggle').setAttribute('aria-label',t('Open menu','Fungua menyu'));
   document.querySelector('#primary-nav').setAttribute('aria-label',t('Main navigation','Urambazaji mkuu'));
-  document.querySelector('#primary-nav').innerHTML = navItems.map(path=>`<a href="${routeHref(path)}">${routes[path][language]}</a>`).join('');
+  const menuOrder = ['/', '/newsletter', '/about', '/contact'];
+  const topLinks = menuOrder.map((path, index) => `<a class="nav-link" href="${routeHref(path)}"><span>${routes[path][language]}</span><span class="nav-index">0${index + 1}</span></a>`).join('');
+  const audienceLinks = ['/organizations', '/individuals'].map((path, index) => `<a class="nav-sublink" href="${routeHref(path)}"><span>${routes[path][language]}</span><span class="nav-index">0${index + 1}</span></a>`).join('');
+  document.querySelector('#primary-nav').innerHTML = `<div class="nav-links">${topLinks}<div class="nav-audience"><a class="nav-link" href="${routeHref('/audiences')}"><span>${routes['/audiences'][language]}</span><span class="nav-chevron" aria-hidden="true">↘</span></a><div class="nav-submenu" aria-label="${routes['/audiences'][language]}">${audienceLinks}</div></div></div>`;
   document.querySelector('#footer-description').textContent = t('Practical AI education in Swahili.','Elimu ya AI kwa vitendo, kwa Kiswahili.');
   document.querySelector('#footer-explore-heading').textContent = t('Explore by audience','Gundua kulingana na hadhira');
   document.querySelector('#footer-audience-links').innerHTML = ['/organizations','/individuals'].map(path=>`<a href="${routeHref(path)}">${routes[path][language]}</a>`).join('');
@@ -155,15 +158,19 @@ function initNewsletterForm() {
 function initMenu() {
   const toggle = document.querySelector('.menu-toggle');
   const nav = document.querySelector('#primary-nav');
+  menuController?.abort();
+  menuController = new AbortController();
+  const { signal } = menuController;
   toggle.addEventListener('click', () => {
     const open = toggle.getAttribute('aria-expanded') === 'true';
     toggle.setAttribute('aria-expanded',String(!open));
     nav.classList.toggle('is-open',!open);
-  });
-  nav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{
-    toggle.setAttribute('aria-expanded','false');
-    nav.classList.remove('is-open');
-  }));
+  }, { signal });
+  const closeMenu = () => { toggle.setAttribute('aria-expanded','false'); toggle.setAttribute('aria-label',t('Open menu','Fungua menyu')); nav.classList.remove('is-open'); };
+  toggle.addEventListener('click', () => toggle.setAttribute('aria-label', toggle.getAttribute('aria-expanded') === 'true' ? t('Close menu','Funga menyu') : t('Open menu','Fungua menyu')), { signal });
+  nav.querySelectorAll('a').forEach(link=>link.addEventListener('click', closeMenu, { signal }));
+  document.addEventListener('keydown', event => { if (event.key === 'Escape') closeMenu(); }, { signal });
+  document.addEventListener('click', event => { if (!nav.contains(event.target) && !toggle.contains(event.target)) closeMenu(); }, { signal });
 }
 function preserveValues() {
   const values = {};
@@ -186,7 +193,7 @@ function render() {
   else if(currentPath === '/contact') main.innerHTML = renderContact();
   else if(currentPath === '/newsletter') main.innerHTML = renderNewsletter();
   else main.innerHTML = renderNotFound();
-  document.title = `${routes[currentPath]?.[language] || t('Page not found','Ukurasa haupatikani')} | Practical AI education in Swahili.`;
+  document.title = `${routes[currentPath]?.[language] || t('Page not found','Ukurasa haupatikani')} | r1dak labs`;
   updateChrome();
   initMenu();
   initContactForm();

@@ -1,4 +1,4 @@
-# Practical AI education in Swahili. — Practical AI education in Swahili
+# r1dak labs — Practical AI education in Swahili
 
 A lightweight bilingual English/Kiswahili website for practical AI education and guidance. Visitors choose one language at a time with the header switch. The site uses plain HTML, CSS and JavaScript with no runtime framework dependencies.
 
