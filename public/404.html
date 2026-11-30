@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="site-base" content="__SITE_BASE__">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loading page</title>
+  <script>
+    (() => {
+      const base = document.querySelector('meta[name="site-base"]').content.replace(/\/$/, '');
+      const pathname = window.location.pathname;
+      const route = base && pathname.startsWith(`${base}/`) ? pathname.slice(base.length) : pathname;
+      const query = window.location.search ? `&q=${encodeURIComponent(window.location.search)}` : '';
+      const hash = window.location.hash ? `&h=${encodeURIComponent(window.location.hash)}` : '';
+      window.location.replace(`${base}/?p=${encodeURIComponent(route || '/')}${query}${hash}`);
+    })();
+  </script>
+</head>
+<body></body>
+</html>

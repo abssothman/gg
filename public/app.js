@@ -16,19 +16,29 @@ const routes = {
   '/contact': { en: 'Contact', sw: 'Wasiliana Nasi' }
 };
 const navItems = ['/', '/about', '/audiences', '/newsletter', '/contact'];
+const SITE_BASE = document.querySelector('meta[name="site-base"]')?.content.replace(/\/$/, '') || '';
+const routeHref = path => `${SITE_BASE}${path === '/' ? '/' : path}`;
+const incomingUrl = new URL(window.location.href);
+const restoredPath = incomingUrl.searchParams.get('p');
+let requestPath = restoredPath || incomingUrl.pathname;
+if (!restoredPath && SITE_BASE && (requestPath === SITE_BASE || requestPath.startsWith(`${SITE_BASE}/`))) requestPath = requestPath.slice(SITE_BASE.length) || '/';
+const currentPath = requestPath.replace(/\/$/, '') || '/';
+if (restoredPath) {
+  const preservedQuery = incomingUrl.searchParams.get('q') || '';
+  const preservedHash = incomingUrl.searchParams.get('h') || '';
+  history.replaceState(null, '', `${routeHref(currentPath)}${preservedQuery}${preservedHash}`);
+}
 let language = localStorage.getItem('site-language') === 'sw' ? 'sw' : 'en';
-const otherLanguage = language === 'en' ? 'sw' : 'en';
-const currentPath = window.location.pathname.replace(/\/$/, '') || '/';
 const main = document.querySelector('#main');
 const t = (en, sw) => language === 'en' ? en : sw;
 const esc = value => String(value).replace(/[&<>"']/g, character => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[character]));
-const button = (label, href, kind='') => `<a class="button ${kind}" href="${href}">${label}<span class="button-arrow" aria-hidden="true">→</span></a>`;
+const button = (label, href, kind='') => `<a class="button ${kind}" href="${routeHref(href)}">${label}<span class="button-arrow" aria-hidden="true">→</span></a>`;
 
 function pageIntro(eyebrow, title, intro) {
   return `<section class="page-intro"><div class="page-intro-inner"><p class="eyebrow">${eyebrow}</p><h1>${title}</h1><p>${intro}</p></div></section>`;
 }
 function card(href, number, title, copy, linkLabel) {
-  return `<a class="path-card" href="${href}"><span class="path-card-top"><span class="path-icon" aria-hidden="true">${number}</span><span class="card-arrow" aria-hidden="true">↗</span></span><div class="path-card-content"><h2>${title}</h2><p>${copy}</p><span class="text-link">${linkLabel} →</span></div></a>`;
+  return `<a class="path-card" href="${routeHref(href)}"><span class="path-card-top"><span class="path-icon" aria-hidden="true">${number}</span><span class="card-arrow" aria-hidden="true">↗</span></span><div class="path-card-content"><h2>${title}</h2><p>${copy}</p><span class="text-link">${linkLabel} →</span></div></a>`;
 }
 function contentBlock(title, copy) {
   return `<section class="prose"><h2>${title}</h2><p>${copy}</p></section>`;
@@ -83,19 +93,20 @@ function updateChrome() {
   document.documentElement.lang = language === 'sw' ? 'sw' : 'en';
   document.querySelector('#language-toggle-label').textContent = language === 'en' ? 'Kiswahili' : 'English';
   document.querySelector('#language-toggle').setAttribute('aria-label', language === 'en' ? 'Switch language to Kiswahili' : 'Badilisha lugha kwenda Kiingereza');
-  document.querySelector('.brand').setAttribute('aria-label',t('[Business Name] home','[Business Name] ukurasa wa mwanzo'));
+  document.querySelectorAll('a.brand').forEach(link => { link.href = routeHref('/'); link.setAttribute('aria-label',t('[Business Name] home','[Business Name] ukurasa wa mwanzo')); });
   document.querySelector('#brand-tagline').textContent = t('AI, made practical','AI kwa vitendo');
   document.querySelector('#footer-tagline').textContent = t('AI, made practical','AI kwa vitendo');
   document.querySelector('#skip-link').textContent = t('Skip to content','Ruka hadi kwenye maudhui');
   document.querySelector('#menu-toggle-label').textContent = t('Menu','Menyu');
   document.querySelector('.menu-toggle').setAttribute('aria-label',t('Open menu','Fungua menyu'));
   document.querySelector('#primary-nav').setAttribute('aria-label',t('Main navigation','Urambazaji mkuu'));
-  document.querySelector('#primary-nav').innerHTML = navItems.map(path=>`<a href="${path}">${routes[path][language]}</a>`).join('');
+  document.querySelector('#primary-nav').innerHTML = navItems.map(path=>`<a href="${routeHref(path)}">${routes[path][language]}</a>`).join('');
   document.querySelector('#footer-description').textContent = t('Practical AI education in Swahili.','Elimu ya AI kwa vitendo, kwa Kiswahili.');
   document.querySelector('#footer-explore-heading').textContent = t('Explore by audience','Gundua kulingana na hadhira');
-  document.querySelector('#footer-audience-links').innerHTML = ['/organizations','/individuals'].map(path=>`<a href="${path}">${routes[path][language]}</a>`).join('');
+  document.querySelector('#footer-audience-links').innerHTML = ['/organizations','/individuals'].map(path=>`<a href="${routeHref(path)}">${routes[path][language]}</a>`).join('');
   document.querySelector('#footer-contact-heading').textContent = t('Get in touch','Wasiliana nasi');
   document.querySelector('#footer-contact-link').textContent = t('Contact','Wasiliana nasi');
+  document.querySelector('#footer-contact-link').href = routeHref('/contact');
   document.querySelector('.contact-placeholder').innerHTML = language === 'en' ? '[email address]<br>[WhatsApp number]' : '[anwani ya barua pepe]<br>[nambari ya WhatsApp]';
   document.querySelector('#footer-motto').textContent = t('Learn clearly. Apply thoughtfully.','Jifunze kwa uwazi. Tumia kwa uangalifu.');
 }
