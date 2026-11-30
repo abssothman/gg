@@ -10,4 +10,4 @@
 - [x] AI Glossary (Kamusi ya AI): searchable English AI terms with simple Swahili explanations, ready for future entries; do not add unsupported sample definitions.
 - [x] Contact (Wasiliana Nasi): form fields name, email, phone, student/organization/other, and message. Show [email address] and [WhatsApp number]. Clearly state what setup is required for submissions to work; do not imply delivery if no service is configured.
 - [x] Use only brief-supplied content. No invented sample content, testimonials, statistics, partner logos, team members, courses, prices, blog posts, or lorem ipsum. Use brackets for details still needed.
-- [ ] Complete the user-confirmed GitHub repository connection and verify that the website source and project files are in the new GitHub repository.
+- [x] Add all website source and project files to the user's existing private GitHub repository and verify the main branch contents.
